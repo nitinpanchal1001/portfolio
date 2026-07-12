@@ -45,7 +45,7 @@ function ErrorCard({ error }: { error: ChatApiError }) {
     <motion.div
       initial={{ opacity: 0, y: 8 }}
       animate={{ opacity: 1, y: 0 }}
-      className="rounded-xl border border-border-subtle bg-surface-raised px-4 py-3"
+      className="skeu-inset rounded-xl px-4 py-3"
     >
       <p className="text-sm text-muted">
         <span className="mr-2">{ERROR_TONE[error.code] ?? "⚠️"}</span>
@@ -143,25 +143,25 @@ export function ChatPanel() {
             transition={spring}
             className={
               docked
-                ? "fixed top-20 right-4 bottom-4 z-[60] flex w-[min(400px,92vw)] flex-col overflow-hidden rounded-2xl border border-border-subtle bg-surface/90 shadow-2xl backdrop-blur-xl"
-                : "fixed top-[8vh] left-1/2 z-[60] flex max-h-[76vh] min-h-[420px] w-[min(680px,94vw)] -translate-x-1/2 flex-col overflow-hidden rounded-2xl border border-border-subtle bg-surface/90 shadow-2xl backdrop-blur-xl"
+                ? "skeu-raised fixed top-20 right-4 bottom-4 z-[60] flex w-[min(400px,92vw)] flex-col overflow-hidden rounded-2xl"
+                : "skeu-raised fixed top-[8vh] left-1/2 z-[60] flex max-h-[76vh] min-h-[420px] w-[min(680px,94vw)] -translate-x-1/2 flex-col overflow-hidden rounded-2xl"
             }
           >
             {/* header */}
-            <header className="flex items-center gap-3 border-b border-border-subtle px-5 py-3">
+            <header className="flex items-center gap-3 border-b border-[var(--skeu-edge)] px-5 py-3 shadow-[inset_0_1px_0_var(--skeu-hi)]">
               <span className="relative flex size-2 shrink-0">
                 {status === "streaming" && (
                   <span className="absolute inline-flex size-full animate-ping rounded-full bg-accent opacity-40" />
                 )}
-                <span className="relative inline-flex size-2 rounded-full bg-accent" />
+                <span className="skeu-led relative inline-flex size-2" />
               </span>
-              <p className="flex-1 font-mono text-xs tracking-[0.2em] text-muted uppercase">
+              <p className="skeu-etch flex-1 font-mono text-xs tracking-[0.2em] text-muted uppercase">
                 portfolio agent
               </p>
               <button
                 type="button"
                 onClick={() => setDocked(!docked)}
-                className="rounded-md border border-border-subtle px-2 py-1 font-mono text-[10px] text-subtle transition-colors hover:border-accent hover:text-accent"
+                className="skeu-btn rounded-md px-2 py-1 font-mono text-[10px] hover:text-accent"
                 title={docked ? "Center the panel" : "Dock aside to see the page"}
               >
                 {docked ? "center" : "dock"}
@@ -170,7 +170,7 @@ export function ChatPanel() {
                 type="button"
                 onClick={closeChat}
                 aria-label="Close chat"
-                className="rounded-md border border-border-subtle px-2 py-1 font-mono text-[10px] text-subtle transition-colors hover:border-accent hover:text-accent"
+                className="skeu-btn rounded-md px-2 py-1 font-mono text-[10px] hover:text-accent"
               >
                 esc
               </button>
@@ -190,7 +190,7 @@ export function ChatPanel() {
                         key={q}
                         type="button"
                         onClick={() => submit(q)}
-                        className="rounded-full border border-border-subtle bg-surface-raised px-3 py-1.5 text-left font-mono text-[11px] text-muted transition-colors hover:border-accent/50 hover:text-accent"
+                        className="skeu-btn rounded-full px-3 py-1.5 text-left font-mono text-[11px] hover:text-accent"
                       >
                         {q}
                       </button>
@@ -212,9 +212,9 @@ export function ChatPanel() {
                 e.preventDefault();
                 submit(input);
               }}
-              className="border-t border-border-subtle p-3"
+              className="border-t border-[var(--skeu-edge)] p-3 shadow-[inset_0_1px_0_var(--skeu-hi)]"
             >
-              <div className="flex items-center gap-2 rounded-xl border border-border-subtle bg-surface-raised px-4 py-2.5 transition-colors focus-within:border-accent/50">
+              <div className="skeu-inset flex items-center gap-2 rounded-xl px-4 py-2.5 transition-shadow focus-within:shadow-[inset_0_2px_6px_var(--skeu-lo),inset_0_1px_2px_var(--skeu-lo),0_0_0_1px_var(--glow)]">
                 <input
                   ref={inputRef}
                   value={input}
@@ -227,7 +227,7 @@ export function ChatPanel() {
                 <button
                   type="submit"
                   disabled={status === "streaming" || !input.trim()}
-                  className="rounded-lg bg-accent px-3 py-1 font-mono text-[11px] font-medium text-background transition-opacity disabled:opacity-30"
+                  className="skeu-btn-accent rounded-lg px-3 py-1 font-mono text-[11px] font-medium disabled:opacity-60"
                 >
                   ↵
                 </button>

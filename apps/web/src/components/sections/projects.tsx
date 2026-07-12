@@ -20,7 +20,7 @@ function PipelineStrip({ stages }: { stages: string[] }) {
         <span key={stage} className="flex items-center">
           <span
             style={{ transitionDelay: `${i * 70}ms` }}
-            className="rounded-md border border-border-subtle bg-surface-raised px-2.5 py-1 font-mono text-[11px] whitespace-nowrap text-muted transition-colors duration-300 group-hover:border-accent/50 group-hover:text-accent"
+            className="skeu-chip rounded-md px-2.5 py-1 font-mono text-[11px] whitespace-nowrap text-muted transition-colors duration-300 group-hover:text-accent"
           >
             {stage}
           </span>
@@ -43,9 +43,9 @@ function ProjectCard({ project }: { project: Project }) {
 
   return (
     <Reveal>
-      <article className="group rounded-2xl border border-border-subtle bg-surface p-6 transition-colors hover:border-border-strong sm:p-8">
+      <article className="skeu-raised group rounded-2xl p-6 sm:p-8">
         <header className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-2">
-          <h3 className="font-display text-2xl font-semibold tracking-tight sm:text-3xl">
+          <h3 className="skeu-emboss font-display text-2xl font-semibold tracking-tight sm:text-3xl">
             {project.name}
           </h3>
           {project.links?.map((link) => (
@@ -76,7 +76,7 @@ function ProjectCard({ project }: { project: Project }) {
                 {overview.metrics.map((m) => (
                   <div
                     key={m.label}
-                    className="rounded-lg border border-border-subtle bg-surface-raised px-3 py-2"
+                    className="skeu-inset rounded-lg px-3 py-2"
                   >
                     <MetricCounter
                       value={m.value}
@@ -91,7 +91,7 @@ function ProjectCard({ project }: { project: Project }) {
         )}
 
         {details.length > 0 && (
-          <div className="mt-6 grid gap-4 border-t border-border-subtle pt-6 sm:grid-cols-3">
+          <div className="mt-6 grid gap-4 border-t border-[var(--skeu-edge)] pt-6 shadow-[inset_0_1px_0_var(--skeu-hi)] sm:grid-cols-3">
             {details.map((block) => (
               <div key={block.id} data-cite-id={block.id} className="rounded-xl p-1">
                 <h4 className="text-sm font-medium">
@@ -112,7 +112,7 @@ function ProjectCard({ project }: { project: Project }) {
           {project.stack.map((tech) => (
             <span
               key={tech}
-              className="rounded-full border border-border-subtle px-2.5 py-0.5 font-mono text-[10px] text-subtle"
+              className="skeu-chip-inset rounded-full px-2.5 py-0.5 font-mono text-[10px] text-subtle"
             >
               {tech}
             </span>

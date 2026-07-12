@@ -29,7 +29,7 @@ export function ThemeToggle() {
       type="button"
       onClick={() => setTheme(isDark ? "light" : "dark")}
       aria-label={isDark ? "Switch to light theme" : "Switch to dark theme"}
-      className="flex size-9 items-center justify-center rounded-full border border-border-subtle text-muted transition-colors hover:border-border-strong hover:text-foreground"
+      className="skeu-btn flex size-9 items-center justify-center rounded-full text-muted hover:text-foreground"
     >
       {isDark ? (
         <svg

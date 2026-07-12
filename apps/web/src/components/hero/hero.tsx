@@ -22,7 +22,7 @@ export function Hero() {
         </Reveal>
 
         <Reveal delay={0.08}>
-          <h1 className="font-display text-5xl font-semibold tracking-tight text-balance sm:text-7xl md:text-8xl">
+          <h1 className="skeu-emboss font-display text-5xl font-semibold tracking-tight text-balance sm:text-7xl md:text-8xl">
             {profile.name}
           </h1>
         </Reveal>

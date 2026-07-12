@@ -3,64 +3,111 @@
 /* ---------------------------------------------------------------------------
  * Design tokens — single source of truth for the visual language.
  *
- * Philosophy: a near-black canvas where the accent (electric cyan) is
- * reserved for moments the AI touches the page — citations, routing states,
- * illumination. Everything else stays quiet.
+ * Philosophy: SKEUOMORPHISM. The page is a tactile object — a brushed-metal
+ * instrument deck sitting on a leather desk. Surfaces are physically raised or
+ * pressed-in, edges are bevelled, text is embossed, and the accent (electric
+ * cyan) is a glossy glass gem that lights up wherever the AI touches the page.
+ *
+ * Depth follows one rule: light comes from directly above. Tops catch a
+ * highlight, bottoms fall into shadow. Every skeu-* utility obeys it.
  *
  * Themes are driven by `data-theme` on <html> (set by next-themes).
- * Dark is the default and the canonical look.
+ * Dark (graphite deck) is the default; light is brushed aluminium.
  * ------------------------------------------------------------------------- */
 
 :root,
 [data-theme="dark"] {
-  /* canvas */
-  --bg: oklch(0.145 0.016 275);
-  --surface: oklch(0.185 0.018 275);
-  --surface-raised: oklch(0.225 0.02 275);
-  --overlay: oklch(0.145 0.016 275 / 0.72);
+  /* canvas — warm graphite desk */
+  --bg: oklch(0.205 0.012 265);
+  --surface: oklch(0.28 0.014 265);
+  --surface-raised: oklch(0.335 0.015 265);
+  --overlay: oklch(0.205 0.012 265 / 0.72);
 
   /* strokes */
-  --border-subtle: oklch(1 0 0 / 0.07);
+  --border-subtle: oklch(1 0 0 / 0.06);
   --border-strong: oklch(1 0 0 / 0.14);
 
   /* ink */
-  --fg: oklch(0.94 0.008 275);
-  --fg-muted: oklch(0.72 0.014 275);
-  --fg-subtle: oklch(0.54 0.016 275);
+  --fg: oklch(0.95 0.006 265);
+  --fg-muted: oklch(0.74 0.012 265);
+  --fg-subtle: oklch(0.56 0.014 265);
 
-  /* the AI's color — electric cyan */
-  --accent: oklch(0.85 0.138 195);
-  --accent-strong: oklch(0.92 0.115 195);
-  --accent-dim: oklch(0.85 0.138 195 / 0.14);
-  --glow: oklch(0.85 0.138 195 / 0.45);
+  /* the AI's color — electric cyan, rendered as glass */
+  --accent: oklch(0.82 0.14 205);
+  --accent-strong: oklch(0.9 0.12 200);
+  --accent-dim: oklch(0.82 0.14 205 / 0.16);
+  --glow: oklch(0.82 0.14 205 / 0.55);
+  --accent-ink: oklch(0.16 0.02 240);
 
   /* status */
-  --success: oklch(0.8 0.16 155);
-  --warning: oklch(0.83 0.14 85);
+  --success: oklch(0.82 0.17 150);
+  --warning: oklch(0.84 0.15 85);
   --danger: oklch(0.7 0.18 25);
+
+  /* skeuomorphic depth kit -------------------------------------------- */
+  --skeu-hi: rgba(255, 255, 255, 0.11);   /* top inner highlight */
+  --skeu-hi-strong: rgba(255, 255, 255, 0.18);
+  --skeu-lo: rgba(0, 0, 0, 0.55);         /* recessed inner shadow */
+  --skeu-lo-soft: rgba(0, 0, 0, 0.32);
+  --skeu-edge: rgba(0, 0, 0, 0.5);        /* bevel outline */
+  --skeu-edge-hi: rgba(255, 255, 255, 0.09);
+  --skeu-drop: rgba(0, 0, 0, 0.55);       /* cast shadow */
+
+  --skeu-raise-top: color-mix(in oklab, var(--surface) 82%, white 18%);
+  --skeu-raise-bot: color-mix(in oklab, var(--surface) 86%, black 14%);
+  --skeu-sink-top: color-mix(in oklab, var(--surface) 88%, black 12%);
+  --skeu-sink-bot: color-mix(in oklab, var(--surface) 92%, white 8%);
+
+  --skeu-emboss-hi: rgba(255, 255, 255, 0.12);
+  --skeu-emboss-lo: rgba(0, 0, 0, 0.6);
+
+  /* felt/leather grain tint painted under the noise */
+  --grain: rgba(255, 255, 255, 0.015);
+  --vignette: rgba(0, 0, 0, 0.42);
 }
 
 [data-theme="light"] {
-  --bg: oklch(0.975 0.004 95);
-  --surface: oklch(1 0 0);
-  --surface-raised: oklch(1 0 0);
-  --overlay: oklch(0.975 0.004 95 / 0.72);
+  /* canvas — brushed aluminium / warm parchment */
+  --bg: oklch(0.9 0.006 95);
+  --surface: oklch(0.955 0.004 95);
+  --surface-raised: oklch(0.985 0.003 95);
+  --overlay: oklch(0.94 0.005 95 / 0.72);
 
-  --border-subtle: oklch(0 0 0 / 0.08);
-  --border-strong: oklch(0 0 0 / 0.16);
+  --border-subtle: oklch(0 0 0 / 0.09);
+  --border-strong: oklch(0 0 0 / 0.18);
 
-  --fg: oklch(0.21 0.014 275);
-  --fg-muted: oklch(0.45 0.016 275);
-  --fg-subtle: oklch(0.6 0.014 275);
+  --fg: oklch(0.26 0.012 265);
+  --fg-muted: oklch(0.46 0.014 265);
+  --fg-subtle: oklch(0.6 0.012 265);
 
-  --accent: oklch(0.56 0.118 220);
-  --accent-strong: oklch(0.48 0.13 220);
-  --accent-dim: oklch(0.56 0.118 220 / 0.1);
-  --glow: oklch(0.56 0.118 220 / 0.3);
+  --accent: oklch(0.62 0.14 220);
+  --accent-strong: oklch(0.52 0.15 222);
+  --accent-dim: oklch(0.62 0.14 220 / 0.12);
+  --glow: oklch(0.62 0.14 220 / 0.4);
+  --accent-ink: oklch(0.99 0.01 220);
 
-  --success: oklch(0.55 0.15 155);
-  --warning: oklch(0.6 0.13 85);
+  --success: oklch(0.56 0.16 150);
+  --warning: oklch(0.62 0.14 85);
   --danger: oklch(0.55 0.2 25);
+
+  --skeu-hi: rgba(255, 255, 255, 0.95);
+  --skeu-hi-strong: rgba(255, 255, 255, 1);
+  --skeu-lo: rgba(46, 40, 34, 0.24);
+  --skeu-lo-soft: rgba(46, 40, 34, 0.14);
+  --skeu-edge: rgba(60, 52, 44, 0.22);
+  --skeu-edge-hi: rgba(255, 255, 255, 0.9);
+  --skeu-drop: rgba(60, 52, 44, 0.26);
+
+  --skeu-raise-top: color-mix(in oklab, var(--surface) 60%, white 40%);
+  --skeu-raise-bot: color-mix(in oklab, var(--surface) 90%, black 10%);
+  --skeu-sink-top: color-mix(in oklab, var(--surface) 84%, black 16%);
+  --skeu-sink-bot: color-mix(in oklab, var(--surface) 78%, white 22%);
+
+  --skeu-emboss-hi: rgba(255, 255, 255, 0.9);
+  --skeu-emboss-lo: rgba(60, 52, 44, 0.28);
+
+  --grain: rgba(70, 60, 50, 0.02);
+  --vignette: rgba(70, 60, 50, 0.14);
 }
 
 /* Map tokens into Tailwind v4 utilities (bg-background, text-accent, …). */
@@ -97,14 +144,20 @@
 
   @keyframes cite-pulse {
     0% {
-      box-shadow: 0 0 0 0 var(--glow);
+      box-shadow:
+        inset 0 1px 0 var(--skeu-hi),
+        0 0 0 0 var(--glow);
       background-color: var(--accent-dim);
     }
-    70% {
-      box-shadow: 0 0 32px 4px var(--glow);
+    60% {
+      box-shadow:
+        inset 0 1px 0 var(--skeu-hi-strong),
+        0 0 40px 6px var(--glow);
     }
     100% {
-      box-shadow: 0 0 0 0 transparent;
+      box-shadow:
+        inset 0 1px 0 transparent,
+        0 0 0 0 transparent;
       background-color: transparent;
     }
   }
@@ -138,23 +191,47 @@ html {
 }
 
 body {
-  background: var(--bg);
+  position: relative;
+  background-color: var(--bg);
+  /* layered desk surface: soft top-lit sheen + edge vignette over the base */
+  background-image:
+    radial-gradient(120% 80% at 50% -10%, var(--skeu-hi) 0%, transparent 45%),
+    radial-gradient(140% 120% at 50% 120%, var(--vignette) 0%, transparent 55%);
+  background-attachment: fixed;
   color: var(--fg);
   font-family: var(--font-sans);
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
 }
 
+/* Fine tactile grain over the whole deck — a real material, not flat pixels. */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  opacity: 0.5;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.4'/%3E%3C/svg%3E");
+  mix-blend-mode: overlay;
+}
+
+/* Keep real content above the grain layer. */
+body > * {
+  position: relative;
+  z-index: 1;
+}
+
 /* The AI's touch, even in mundane places */
 ::selection {
   background: var(--accent);
-  color: var(--bg);
+  color: var(--accent-ink);
 }
 
 :focus-visible {
   outline: 2px solid var(--accent);
   outline-offset: 2px;
-  border-radius: 2px;
+  border-radius: 3px;
 }
 
 /* Quiet, theme-aware scrollbars */
@@ -163,10 +240,181 @@ body {
   scrollbar-color: var(--border-strong) transparent;
 }
 
-/* Citation target illumination — applied by the citation engine (Phase 3) */
+/* Citation target illumination — a glass "stamp" flash of light */
 [data-cite-id].cite-highlight {
   animation: var(--animate-cite-pulse);
-  border-radius: 12px;
+  border-radius: 14px;
+}
+
+/* ---------------------------------------------------------------------------
+ * Skeuomorphic material kit
+ *
+ * These are plain classes (composed alongside Tailwind utilities). They carry
+ * their own background + bevel + shadow, so a raised card needs no bg-* / border
+ * utility. `border-radius` is left to Tailwind's rounded-* so each surface keeps
+ * its own curvature.
+ * ------------------------------------------------------------------------- */
+
+/* Raised physical panel — a bevelled slab lifted off the deck. */
+.skeu-raised {
+  background-image: linear-gradient(180deg, var(--skeu-raise-top), var(--skeu-raise-bot));
+  border: 1px solid var(--skeu-edge);
+  box-shadow:
+    inset 0 1px 0 var(--skeu-hi-strong),
+    inset 0 0 0 1px var(--skeu-edge-hi),
+    inset 0 -10px 24px -18px var(--skeu-lo),
+    0 1px 1px rgba(0, 0, 0, 0.18),
+    0 10px 28px -10px var(--skeu-drop),
+    0 2px 6px -2px var(--skeu-drop);
+}
+
+/* Recessed well — pressed into the deck (inputs, screens, wells). */
+.skeu-inset {
+  background-image: linear-gradient(180deg, var(--skeu-sink-top), var(--skeu-sink-bot));
+  border: 1px solid var(--skeu-edge);
+  box-shadow:
+    inset 0 2px 6px var(--skeu-lo),
+    inset 0 1px 2px var(--skeu-lo),
+    inset 0 -1px 0 var(--skeu-hi),
+    0 1px 0 var(--skeu-edge-hi);
+}
+
+/* Tactile button — raised, with a top gloss, that physically depresses. */
+.skeu-btn {
+  position: relative;
+  background-image: linear-gradient(180deg, var(--skeu-raise-top), var(--skeu-raise-bot));
+  border: 1px solid var(--skeu-edge);
+  color: var(--fg-muted);
+  box-shadow:
+    inset 0 1px 0 var(--skeu-hi-strong),
+    0 1px 1px rgba(0, 0, 0, 0.15),
+    0 4px 10px -3px var(--skeu-drop);
+  transition:
+    box-shadow 0.15s var(--ease-out-expo),
+    transform 0.06s ease,
+    color 0.15s ease,
+    border-color 0.15s ease;
+}
+.skeu-btn:hover {
+  color: var(--fg);
+  border-color: var(--border-strong);
+}
+.skeu-btn:active {
+  transform: translateY(1px);
+  color: var(--fg);
+  box-shadow:
+    inset 0 2px 5px var(--skeu-lo),
+    inset 0 1px 1px var(--skeu-lo),
+    0 1px 0 var(--skeu-edge-hi);
+}
+
+/* Glossy glass gem — the accent action. A lit jewel with a swept sheen. */
+.skeu-btn-accent {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background-image: linear-gradient(180deg, var(--accent-strong), var(--accent));
+  border: 1px solid color-mix(in oklab, var(--accent) 60%, black 40%);
+  color: var(--accent-ink);
+  text-shadow: 0 1px 0 rgba(255, 255, 255, 0.28);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.6),
+    inset 0 -3px 8px rgba(0, 0, 0, 0.28),
+    0 2px 4px rgba(0, 0, 0, 0.3),
+    0 6px 18px -4px var(--glow);
+  transition:
+    box-shadow 0.15s var(--ease-out-expo),
+    transform 0.06s ease,
+    filter 0.15s ease;
+}
+/* swept top gloss */
+.skeu-btn-accent::before {
+  content: "";
+  position: absolute;
+  inset: 1px 1px 45% 1px;
+  border-radius: inherit;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.55), rgba(255, 255, 255, 0));
+  pointer-events: none;
+  z-index: -1;
+}
+.skeu-btn-accent:hover {
+  filter: brightness(1.06) saturate(1.05);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.65),
+    inset 0 -3px 8px rgba(0, 0, 0, 0.28),
+    0 2px 4px rgba(0, 0, 0, 0.3),
+    0 8px 26px -3px var(--glow);
+}
+.skeu-btn-accent:active {
+  transform: translateY(1px);
+  box-shadow:
+    inset 0 2px 6px rgba(0, 0, 0, 0.4),
+    inset 0 1px 0 rgba(255, 255, 255, 0.3),
+    0 1px 2px rgba(0, 0, 0, 0.3);
+}
+.skeu-btn-accent:disabled {
+  filter: saturate(0.5) brightness(0.9);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.2),
+    inset 0 -2px 6px rgba(0, 0, 0, 0.2);
+}
+
+/* Small raised pill — tags, kbd, badges you could pick up. */
+.skeu-chip {
+  background-image: linear-gradient(180deg, var(--skeu-raise-top), var(--skeu-raise-bot));
+  border: 1px solid var(--skeu-edge);
+  box-shadow:
+    inset 0 1px 0 var(--skeu-hi-strong),
+    0 1px 2px -1px var(--skeu-drop);
+}
+
+/* Small engraved pill — pressed nameplate. */
+.skeu-chip-inset {
+  background-image: linear-gradient(180deg, var(--skeu-sink-top), var(--skeu-sink-bot));
+  border: 1px solid var(--skeu-edge);
+  box-shadow:
+    inset 0 1px 3px var(--skeu-lo),
+    inset 0 -1px 0 var(--skeu-hi);
+}
+
+/* Carved groove — a channel milled into the surface (timeline rails, dividers). */
+.skeu-groove {
+  background: transparent;
+  box-shadow:
+    inset 1px 0 0 var(--skeu-lo-soft),
+    inset -1px 0 0 var(--skeu-hi);
+}
+
+/* Glossy status LED — a domed light, lit from above, throwing a glow. */
+.skeu-led {
+  border-radius: 9999px;
+  background:
+    radial-gradient(circle at 50% 32%, rgba(255, 255, 255, 0.9), transparent 40%),
+    radial-gradient(circle at 50% 60%, var(--led-color, var(--accent)), color-mix(in oklab, var(--led-color, var(--accent)) 55%, black));
+  box-shadow:
+    inset 0 0 1px rgba(255, 255, 255, 0.5),
+    0 0 6px -1px var(--led-color, var(--accent)),
+    0 1px 1px rgba(0, 0, 0, 0.4);
+}
+
+/* Embossed heading — text pushed up out of the surface. */
+.skeu-emboss {
+  text-shadow:
+    0 1px 0 var(--skeu-emboss-lo),
+    0 -0.5px 0 var(--skeu-emboss-hi);
+}
+[data-theme="light"] .skeu-emboss {
+  text-shadow:
+    0 1px 0 var(--skeu-emboss-hi),
+    0 -1px 1px var(--skeu-emboss-lo);
+}
+
+/* Engraved label — text pressed into the surface (mono system voice). */
+.skeu-etch {
+  text-shadow: 0 1px 0 var(--skeu-emboss-hi);
+}
+[data-theme="dark"] .skeu-etch {
+  text-shadow: 0 -1px 1px rgba(0, 0, 0, 0.7);
 }
 
 @media (prefers-reduced-motion: reduce) {

@@ -28,7 +28,7 @@ function CiteChip({
       type="button"
       onClick={(e) => onCite(id, e.currentTarget)}
       title={`Show source: ${id}`}
-      className="mx-0.5 inline-flex -translate-y-1 items-center rounded-md border border-accent/40 bg-accent-dim px-1 py-px align-baseline font-mono text-[10px] leading-none text-accent shadow-[0_0_10px_-4px_var(--glow)] transition-all hover:border-accent hover:shadow-[0_0_14px_-4px_var(--glow)]"
+      className="skeu-btn-accent mx-0.5 inline-flex -translate-y-1 items-center rounded-md px-1.5 py-px align-baseline font-mono text-[10px] leading-none"
     >
       {index}
     </button>
@@ -50,7 +50,7 @@ function UnderTheHood({ message }: { message: AssistantMessage }) {
       transition={{ duration: 0.25, ease: [0.16, 1, 0.3, 1] }}
       className="overflow-hidden"
     >
-      <div className="mt-2 space-y-3 rounded-xl border border-border-subtle bg-surface-raised p-3 font-mono text-[10px] leading-relaxed">
+      <div className="skeu-inset mt-2 space-y-3 rounded-xl p-3 font-mono text-[10px] leading-relaxed">
         <div>
           <p className="mb-1.5 tracking-[0.2em] text-subtle uppercase">
             retrieval · top-{meta.retrieval.chunks.length} · threshold {meta.retrieval.threshold}
@@ -66,7 +66,7 @@ function UnderTheHood({ message }: { message: AssistantMessage }) {
                   >
                     {chunk.cite_id}
                   </span>
-                  <span className="relative h-[3px] flex-1 overflow-hidden rounded-full bg-border-subtle">
+                  <span className="relative h-[4px] flex-1 overflow-hidden rounded-full bg-border-subtle shadow-[inset_0_1px_1px_var(--skeu-lo)]">
                     <span
                       className={`absolute inset-y-0 left-0 rounded-full ${passed ? "bg-accent" : "bg-border-strong"}`}
                       style={{ width: `${Math.min(chunk.score, 1) * 100}%` }}
@@ -129,13 +129,13 @@ function RoutingBadge({ message }: { message: AssistantMessage }) {
       <p className="font-mono text-[10px] tracking-wide text-subtle">
         {label}
         {meta.fake && (
-          <span className="ml-2 rounded border border-warning/40 px-1 text-warning">dev</span>
+          <span className="skeu-chip-inset ml-2 rounded px-1 text-warning">dev</span>
         )}
         <button
           type="button"
           onClick={() => setExpanded((v) => !v)}
           aria-expanded={expanded}
-          className="ml-2 rounded border border-border-subtle px-1.5 py-px text-subtle transition-colors hover:border-accent/50 hover:text-accent"
+          className="skeu-btn ml-2 rounded px-1.5 py-px hover:text-accent"
         >
           {expanded ? "close" : "under the hood"}
         </button>
@@ -186,7 +186,7 @@ export function ChatMessages({ messages, status, onCite }: MessagesProps) {
               animate={{ opacity: 1, y: 0 }}
               className="flex justify-end"
             >
-              <p className="max-w-[85%] rounded-2xl rounded-br-md bg-surface-raised px-4 py-2.5 text-sm leading-relaxed">
+              <p className="skeu-raised max-w-[85%] rounded-2xl rounded-br-md px-4 py-2.5 text-sm leading-relaxed">
                 {message.text}
               </p>
             </motion.div>

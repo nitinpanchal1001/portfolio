@@ -10,9 +10,12 @@ const NAV = [
 
 export function Header() {
   return (
-    <header className="fixed inset-x-0 top-0 z-50 border-b border-border-subtle bg-overlay backdrop-blur-md">
+    <header className="fixed inset-x-0 top-0 z-50 border-b border-[var(--skeu-edge)] bg-[linear-gradient(180deg,var(--skeu-raise-top),var(--skeu-raise-bot))] shadow-[inset_0_1px_0_var(--skeu-hi-strong),0_3px_12px_-3px_var(--skeu-drop)] backdrop-blur-md">
       <div className="mx-auto flex max-w-6xl items-center justify-between px-6 py-3.5 sm:px-10">
-        <a href="#" className="font-mono text-xs tracking-widest text-foreground uppercase">
+        <a
+          href="#"
+          className="skeu-emboss font-mono text-xs tracking-widest text-foreground uppercase"
+        >
           nitin<span className="text-accent">.dev</span>
         </a>
 
@@ -21,7 +24,7 @@ export function Header() {
             <a
               key={item.href}
               href={item.href}
-              className="font-mono text-xs text-muted transition-colors hover:text-accent"
+              className="skeu-etch font-mono text-xs text-muted transition-colors hover:text-accent"
             >
               {item.label}
             </a>

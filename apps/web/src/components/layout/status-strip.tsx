@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { type CSSProperties, useEffect, useState } from "react";
 
 import { API_URL } from "@/lib/chat/client";
 
@@ -31,7 +31,10 @@ export function StatusStrip() {
   return (
     <span className="flex items-center gap-3">
       <span className="flex items-center gap-1.5">
-        <span className="size-1.5 rounded-full bg-success" />
+        <span
+          className="skeu-led size-1.5"
+          style={{ "--led-color": "var(--success)" } as CSSProperties}
+        />
         agent online
       </span>
       <span>{stats.requests_served} answers served</span>

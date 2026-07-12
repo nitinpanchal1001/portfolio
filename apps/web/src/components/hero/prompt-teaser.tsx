@@ -39,12 +39,12 @@ export function PromptTeaser() {
         onClick={openChat}
         aria-haspopup="dialog"
         aria-label="Open the portfolio chat"
-        className="group flex w-full items-center gap-3 rounded-2xl border border-border-subtle bg-surface/70 px-5 py-4 text-left backdrop-blur transition-all hover:border-accent/40 hover:shadow-[0_0_32px_-12px_var(--glow)]"
+        className="skeu-inset group flex w-full items-center gap-3 rounded-2xl px-5 py-4 text-left backdrop-blur transition-shadow hover:shadow-[inset_0_2px_6px_var(--skeu-lo),inset_0_1px_2px_var(--skeu-lo),0_0_28px_-8px_var(--glow)]"
       >
         {/* status dot */}
         <span className="relative flex size-2 shrink-0">
           <span className="absolute inline-flex size-full animate-ping rounded-full bg-accent opacity-40" />
-          <span className="relative inline-flex size-2 rounded-full bg-accent" />
+          <span className="skeu-led relative inline-flex size-2" />
         </span>
 
         {/* rotating placeholder */}
@@ -63,7 +63,7 @@ export function PromptTeaser() {
           </AnimatePresence>
         </span>
 
-        <kbd className="hidden shrink-0 rounded-md border border-border-subtle px-1.5 py-0.5 font-mono text-[10px] text-subtle sm:block">
+        <kbd className="skeu-chip hidden shrink-0 rounded-md px-1.5 py-0.5 font-mono text-[10px] text-subtle sm:block">
           ⌘K
         </kbd>
       </button>

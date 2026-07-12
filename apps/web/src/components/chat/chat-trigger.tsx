@@ -10,14 +10,14 @@ export function ChatTrigger() {
       type="button"
       onClick={openChat}
       aria-haspopup="dialog"
-      className="group flex items-center gap-2 rounded-full border border-border-subtle px-3 py-1.5 font-mono text-xs text-muted transition-colors hover:border-accent/50 hover:text-accent"
+      className="skeu-btn group flex items-center gap-2 rounded-full px-3 py-1.5 font-mono text-xs hover:text-accent"
     >
       <span className="relative flex size-1.5">
         <span className="absolute inline-flex size-full animate-ping rounded-full bg-accent opacity-40" />
-        <span className="relative inline-flex size-1.5 rounded-full bg-accent" />
+        <span className="skeu-led relative inline-flex size-1.5" />
       </span>
       ask
-      <kbd className="hidden rounded border border-border-subtle px-1 text-[9px] text-subtle sm:block">
+      <kbd className="skeu-chip-inset hidden rounded px-1 text-[9px] text-subtle sm:block">
         ⌘K
       </kbd>
     </button>

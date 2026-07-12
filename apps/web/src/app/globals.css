@@ -1,0 +1,184 @@
+@import "tailwindcss";
+
+/* ---------------------------------------------------------------------------
+ * Design tokens — single source of truth for the visual language.
+ *
+ * Philosophy: a near-black canvas where the accent (electric cyan) is
+ * reserved for moments the AI touches the page — citations, routing states,
+ * illumination. Everything else stays quiet.
+ *
+ * Themes are driven by `data-theme` on <html> (set by next-themes).
+ * Dark is the default and the canonical look.
+ * ------------------------------------------------------------------------- */
+
+:root,
+[data-theme="dark"] {
+  /* canvas */
+  --bg: oklch(0.145 0.016 275);
+  --surface: oklch(0.185 0.018 275);
+  --surface-raised: oklch(0.225 0.02 275);
+  --overlay: oklch(0.145 0.016 275 / 0.72);
+
+  /* strokes */
+  --border-subtle: oklch(1 0 0 / 0.07);
+  --border-strong: oklch(1 0 0 / 0.14);
+
+  /* ink */
+  --fg: oklch(0.94 0.008 275);
+  --fg-muted: oklch(0.72 0.014 275);
+  --fg-subtle: oklch(0.54 0.016 275);
+
+  /* the AI's color — electric cyan */
+  --accent: oklch(0.85 0.138 195);
+  --accent-strong: oklch(0.92 0.115 195);
+  --accent-dim: oklch(0.85 0.138 195 / 0.14);
+  --glow: oklch(0.85 0.138 195 / 0.45);
+
+  /* status */
+  --success: oklch(0.8 0.16 155);
+  --warning: oklch(0.83 0.14 85);
+  --danger: oklch(0.7 0.18 25);
+}
+
+[data-theme="light"] {
+  --bg: oklch(0.975 0.004 95);
+  --surface: oklch(1 0 0);
+  --surface-raised: oklch(1 0 0);
+  --overlay: oklch(0.975 0.004 95 / 0.72);
+
+  --border-subtle: oklch(0 0 0 / 0.08);
+  --border-strong: oklch(0 0 0 / 0.16);
+
+  --fg: oklch(0.21 0.014 275);
+  --fg-muted: oklch(0.45 0.016 275);
+  --fg-subtle: oklch(0.6 0.014 275);
+
+  --accent: oklch(0.56 0.118 220);
+  --accent-strong: oklch(0.48 0.13 220);
+  --accent-dim: oklch(0.56 0.118 220 / 0.1);
+  --glow: oklch(0.56 0.118 220 / 0.3);
+
+  --success: oklch(0.55 0.15 155);
+  --warning: oklch(0.6 0.13 85);
+  --danger: oklch(0.55 0.2 25);
+}
+
+/* Map tokens into Tailwind v4 utilities (bg-background, text-accent, …). */
+@theme inline {
+  --color-background: var(--bg);
+  --color-surface: var(--surface);
+  --color-surface-raised: var(--surface-raised);
+  --color-overlay: var(--overlay);
+  --color-border-subtle: var(--border-subtle);
+  --color-border-strong: var(--border-strong);
+  --color-foreground: var(--fg);
+  --color-muted: var(--fg-muted);
+  --color-subtle: var(--fg-subtle);
+  --color-accent: var(--accent);
+  --color-accent-strong: var(--accent-strong);
+  --color-accent-dim: var(--accent-dim);
+  --color-glow: var(--glow);
+  --color-success: var(--success);
+  --color-warning: var(--warning);
+  --color-danger: var(--danger);
+
+  /* typography */
+  --font-display: var(--font-clash), var(--font-inter), system-ui, sans-serif;
+  --font-sans: var(--font-inter), system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains), ui-monospace, "SF Mono", monospace;
+
+  /* motion — one shared vocabulary, used by CSS and Motion alike */
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in-out-quart: cubic-bezier(0.76, 0, 0.24, 1);
+
+  /* the citation illumination pulse (used from Phase 3 onward) */
+  --animate-cite-pulse: cite-pulse 2s var(--ease-out-expo) 1;
+  --animate-fade-up: fade-up 0.5s var(--ease-out-expo) both;
+
+  @keyframes cite-pulse {
+    0% {
+      box-shadow: 0 0 0 0 var(--glow);
+      background-color: var(--accent-dim);
+    }
+    70% {
+      box-shadow: 0 0 32px 4px var(--glow);
+    }
+    100% {
+      box-shadow: 0 0 0 0 transparent;
+      background-color: transparent;
+    }
+  }
+
+  @keyframes fade-up {
+    from {
+      opacity: 0;
+      transform: translateY(12px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+}
+
+/* `dark:` variant keyed to data-theme instead of media query */
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+
+/* ---------------------------------------------------------------------------
+ * Base
+ * ------------------------------------------------------------------------- */
+
+html {
+  scroll-behavior: smooth;
+  color-scheme: dark;
+}
+
+[data-theme="light"] {
+  color-scheme: light;
+}
+
+body {
+  background: var(--bg);
+  color: var(--fg);
+  font-family: var(--font-sans);
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* The AI's touch, even in mundane places */
+::selection {
+  background: var(--accent);
+  color: var(--bg);
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+  border-radius: 2px;
+}
+
+/* Quiet, theme-aware scrollbars */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--border-strong) transparent;
+}
+
+/* Citation target illumination — applied by the citation engine (Phase 3) */
+[data-cite-id].cite-highlight {
+  animation: var(--animate-cite-pulse);
+  border-radius: 12px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

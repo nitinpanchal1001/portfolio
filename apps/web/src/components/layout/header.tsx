@@ -10,7 +10,7 @@ const NAV = [
 
 export function Header() {
   return (
-    <header className="fixed inset-x-0 top-0 z-50 border-b border-border-subtle bg-overlay backdrop-blur-md">
+    <header className="fixed inset-x-0 top-0 z-50 border-b-2 border-ink bg-background">
       <div className="mx-auto flex max-w-6xl items-center justify-between px-6 py-3.5 sm:px-10">
         <a href="#" className="font-mono text-xs tracking-widest text-foreground uppercase">
           nitin<span className="text-accent">.dev</span>

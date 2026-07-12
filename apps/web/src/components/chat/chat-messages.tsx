@@ -28,7 +28,7 @@ function CiteChip({
       type="button"
       onClick={(e) => onCite(id, e.currentTarget)}
       title={`Show source: ${id}`}
-      className="mx-0.5 inline-flex -translate-y-1 items-center rounded-md border border-accent/40 bg-accent-dim px-1 py-px align-baseline font-mono text-[10px] leading-none text-accent shadow-[0_0_10px_-4px_var(--glow)] transition-all hover:border-accent hover:shadow-[0_0_14px_-4px_var(--glow)]"
+      className="mx-0.5 inline-flex -translate-y-1 items-center rounded border-2 border-ink bg-accent-fill px-1.5 py-px align-baseline font-mono text-[10px] leading-none font-bold text-ink shadow-[2px_2px_0_0_var(--shadow-hard)] transition-all hover:-translate-y-1.5 active:translate-y-0 active:shadow-none"
     >
       {index}
     </button>
@@ -50,7 +50,7 @@ function UnderTheHood({ message }: { message: AssistantMessage }) {
       transition={{ duration: 0.25, ease: [0.16, 1, 0.3, 1] }}
       className="overflow-hidden"
     >
-      <div className="mt-2 space-y-3 rounded-xl border border-border-subtle bg-surface-raised p-3 font-mono text-[10px] leading-relaxed">
+      <div className="mt-2 space-y-3 rounded-md border-2 border-ink bg-surface-raised p-3 font-mono text-[10px] leading-relaxed shadow-brutal-sm">
         <div>
           <p className="mb-1.5 tracking-[0.2em] text-subtle uppercase">
             retrieval · top-{meta.retrieval.chunks.length} · threshold {meta.retrieval.threshold}
@@ -66,13 +66,13 @@ function UnderTheHood({ message }: { message: AssistantMessage }) {
                   >
                     {chunk.cite_id}
                   </span>
-                  <span className="relative h-[3px] flex-1 overflow-hidden rounded-full bg-border-subtle">
+                  <span className="relative h-[5px] flex-1 overflow-hidden rounded-sm border border-ink bg-surface">
                     <span
-                      className={`absolute inset-y-0 left-0 rounded-full ${passed ? "bg-accent" : "bg-border-strong"}`}
+                      className={`absolute inset-y-0 left-0 rounded-full ${passed ? "bg-accent-fill" : "bg-subtle/40"}`}
                       style={{ width: `${Math.min(chunk.score, 1) * 100}%` }}
                     />
                     <span
-                      className="absolute inset-y-0 w-px bg-warning/70"
+                      className="absolute inset-y-0 w-[2px] bg-ink"
                       style={{ left: `${meta.retrieval.threshold * 100}%` }}
                     />
                   </span>
@@ -129,13 +129,15 @@ function RoutingBadge({ message }: { message: AssistantMessage }) {
       <p className="font-mono text-[10px] tracking-wide text-subtle">
         {label}
         {meta.fake && (
-          <span className="ml-2 rounded border border-warning/40 px-1 text-warning">dev</span>
+          <span className="ml-2 rounded border-2 border-ink bg-warning px-1 font-semibold text-ink">
+            dev
+          </span>
         )}
         <button
           type="button"
           onClick={() => setExpanded((v) => !v)}
           aria-expanded={expanded}
-          className="ml-2 rounded border border-border-subtle px-1.5 py-px text-subtle transition-colors hover:border-accent/50 hover:text-accent"
+          className="ml-2 rounded border-2 border-ink bg-surface px-1.5 py-px font-semibold text-foreground shadow-[2px_2px_0_0_var(--shadow-hard)] transition-all hover:bg-accent-fill active:translate-y-0.5 active:shadow-none"
         >
           {expanded ? "close" : "under the hood"}
         </button>
@@ -165,7 +167,7 @@ function AssistantBubble({
           ),
         )}
         {streaming && (
-          <span className="ml-0.5 inline-block h-3.5 w-[7px] animate-pulse rounded-[2px] bg-accent align-middle" />
+          <span className="ml-0.5 inline-block h-3.5 w-[8px] animate-pulse border border-ink bg-accent-fill align-middle" />
         )}
       </div>
       <RoutingBadge message={message} />
@@ -186,7 +188,7 @@ export function ChatMessages({ messages, status, onCite }: MessagesProps) {
               animate={{ opacity: 1, y: 0 }}
               className="flex justify-end"
             >
-              <p className="max-w-[85%] rounded-2xl rounded-br-md bg-surface-raised px-4 py-2.5 text-sm leading-relaxed">
+              <p className="max-w-[85%] rounded-lg rounded-br-none border-2 border-ink bg-surface-raised px-4 py-2.5 text-sm leading-relaxed shadow-brutal-sm">
                 {message.text}
               </p>
             </motion.div>

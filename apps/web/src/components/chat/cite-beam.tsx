@@ -30,7 +30,7 @@ export function CiteBeam({ beam }: { beam: BeamCoords }) {
         d={path}
         fill="none"
         stroke="var(--accent)"
-        strokeWidth={1.5}
+        strokeWidth={2.5}
         strokeLinecap="round"
         initial={{ pathLength: 0, opacity: 0.9 }}
         animate={{ pathLength: 1, opacity: [0.9, 0.9, 0] }}
@@ -38,7 +38,6 @@ export function CiteBeam({ beam }: { beam: BeamCoords }) {
           pathLength: { duration: 0.45, ease: [0.16, 1, 0.3, 1] },
           opacity: { duration: 1.2, times: [0, 0.6, 1] },
         }}
-        style={{ filter: "drop-shadow(0 0 6px var(--glow))" }}
       />
     </svg>
   );

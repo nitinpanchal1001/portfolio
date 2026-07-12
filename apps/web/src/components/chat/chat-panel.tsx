@@ -45,7 +45,7 @@ function ErrorCard({ error }: { error: ChatApiError }) {
     <motion.div
       initial={{ opacity: 0, y: 8 }}
       animate={{ opacity: 1, y: 0 }}
-      className="rounded-xl border border-border-subtle bg-surface-raised px-4 py-3"
+      className="rounded-md border-2 border-ink bg-surface-raised px-4 py-3 shadow-brutal-sm"
     >
       <p className="text-sm text-muted">
         <span className="mr-2">{ERROR_TONE[error.code] ?? "⚠️"}</span>
@@ -125,7 +125,7 @@ export function ChatPanel() {
             exit={{ opacity: 0 }}
             transition={{ duration: 0.2 }}
             onClick={closeChat}
-            className="fixed inset-0 z-[55] bg-overlay backdrop-blur-[2px]"
+            className="fixed inset-0 z-[55] bg-overlay"
           />
         )}
       </AnimatePresence>
@@ -143,12 +143,12 @@ export function ChatPanel() {
             transition={spring}
             className={
               docked
-                ? "fixed top-20 right-4 bottom-4 z-[60] flex w-[min(400px,92vw)] flex-col overflow-hidden rounded-2xl border border-border-subtle bg-surface/90 shadow-2xl backdrop-blur-xl"
-                : "fixed top-[8vh] left-1/2 z-[60] flex max-h-[76vh] min-h-[420px] w-[min(680px,94vw)] -translate-x-1/2 flex-col overflow-hidden rounded-2xl border border-border-subtle bg-surface/90 shadow-2xl backdrop-blur-xl"
+                ? "fixed top-20 right-4 bottom-4 z-[60] flex w-[min(400px,92vw)] flex-col overflow-hidden rounded-lg border-2 border-ink bg-surface shadow-brutal-lg"
+                : "fixed top-[8vh] left-1/2 z-[60] flex max-h-[76vh] min-h-[420px] w-[min(680px,94vw)] -translate-x-1/2 flex-col overflow-hidden rounded-lg border-2 border-ink bg-surface shadow-brutal-lg"
             }
           >
             {/* header */}
-            <header className="flex items-center gap-3 border-b border-border-subtle px-5 py-3">
+            <header className="flex items-center gap-3 border-b-2 border-ink bg-surface-raised px-5 py-3">
               <span className="relative flex size-2 shrink-0">
                 {status === "streaming" && (
                   <span className="absolute inline-flex size-full animate-ping rounded-full bg-accent opacity-40" />
@@ -161,7 +161,7 @@ export function ChatPanel() {
               <button
                 type="button"
                 onClick={() => setDocked(!docked)}
-                className="rounded-md border border-border-subtle px-2 py-1 font-mono text-[10px] text-subtle transition-colors hover:border-accent hover:text-accent"
+                className="rounded-md border-2 border-ink bg-surface px-2 py-1 font-mono text-[10px] font-semibold text-foreground shadow-brutal-sm transition-all hover:bg-accent-fill hover:text-ink active:translate-y-0.5 active:shadow-none"
                 title={docked ? "Center the panel" : "Dock aside to see the page"}
               >
                 {docked ? "center" : "dock"}
@@ -170,7 +170,7 @@ export function ChatPanel() {
                 type="button"
                 onClick={closeChat}
                 aria-label="Close chat"
-                className="rounded-md border border-border-subtle px-2 py-1 font-mono text-[10px] text-subtle transition-colors hover:border-accent hover:text-accent"
+                className="rounded-md border-2 border-ink bg-surface px-2 py-1 font-mono text-[10px] font-semibold text-foreground shadow-brutal-sm transition-all hover:bg-accent-fill hover:text-ink active:translate-y-0.5 active:shadow-none"
               >
                 esc
               </button>
@@ -190,7 +190,7 @@ export function ChatPanel() {
                         key={q}
                         type="button"
                         onClick={() => submit(q)}
-                        className="rounded-full border border-border-subtle bg-surface-raised px-3 py-1.5 text-left font-mono text-[11px] text-muted transition-colors hover:border-accent/50 hover:text-accent"
+                        className="rounded-md border-2 border-ink bg-surface px-3 py-1.5 text-left font-mono text-[11px] font-medium text-foreground shadow-brutal-sm transition-all hover:bg-accent-fill hover:text-ink active:translate-x-0.5 active:translate-y-0.5 active:shadow-none"
                       >
                         {q}
                       </button>
@@ -212,9 +212,9 @@ export function ChatPanel() {
                 e.preventDefault();
                 submit(input);
               }}
-              className="border-t border-border-subtle p-3"
+              className="border-t-2 border-ink bg-surface-raised p-3"
             >
-              <div className="flex items-center gap-2 rounded-xl border border-border-subtle bg-surface-raised px-4 py-2.5 transition-colors focus-within:border-accent/50">
+              <div className="flex items-center gap-2 rounded-md border-2 border-ink bg-surface px-4 py-2.5 transition-all focus-within:shadow-brutal-sm">
                 <input
                   ref={inputRef}
                   value={input}
@@ -227,7 +227,7 @@ export function ChatPanel() {
                 <button
                   type="submit"
                   disabled={status === "streaming" || !input.trim()}
-                  className="rounded-lg bg-accent px-3 py-1 font-mono text-[11px] font-medium text-background transition-opacity disabled:opacity-30"
+                  className="rounded-md border-2 border-ink bg-accent-fill px-3 py-1 font-mono text-[11px] font-semibold text-ink shadow-brutal-sm transition-all active:translate-y-0.5 active:shadow-none disabled:opacity-30 disabled:shadow-none"
                 >
                   ↵
                 </button>

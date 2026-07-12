@@ -3,64 +3,74 @@
 /* ---------------------------------------------------------------------------
  * Design tokens — single source of truth for the visual language.
  *
- * Philosophy: a near-black canvas where the accent (electric cyan) is
- * reserved for moments the AI touches the page — citations, routing states,
- * illumination. Everything else stays quiet.
+ * Philosophy: NEUBRUTALISM. A cream paper canvas, ink borders, hard offset
+ * shadows, flat saturated surfaces — nothing floats, everything is nailed to
+ * the page. The electric-cyan accent is still reserved for moments the AI
+ * touches the page: citations, routing states, illumination. When the AI
+ * cites something, the section doesn't glow — it gets STAMPED.
  *
  * Themes are driven by `data-theme` on <html> (set by next-themes).
- * Dark is the default and the canonical look.
+ * Light (paper) is the default and canonical look; dark inverts to a
+ * near-black canvas with pale borders and cyan hard shadows.
  * ------------------------------------------------------------------------- */
 
 :root,
-[data-theme="dark"] {
+[data-theme="light"] {
   /* canvas */
-  --bg: oklch(0.145 0.016 275);
-  --surface: oklch(0.185 0.018 275);
-  --surface-raised: oklch(0.225 0.02 275);
-  --overlay: oklch(0.145 0.016 275 / 0.72);
+  --bg: oklch(0.965 0.022 90); /* cream paper */
+  --surface: oklch(0.995 0.005 90); /* card white */
+  --surface-raised: oklch(0.93 0.035 90); /* toasted cream */
+  --overlay: oklch(0.965 0.022 90 / 0.85);
 
-  /* strokes */
-  --border-subtle: oklch(1 0 0 / 0.07);
-  --border-strong: oklch(1 0 0 / 0.14);
+  /* ink — borders, shadows, structure */
+  --ink: oklch(0.2 0.02 275);
+  --border-subtle: var(--ink);
+  --border-strong: var(--ink);
+  --shadow-hard: var(--ink);
 
-  /* ink */
-  --fg: oklch(0.94 0.008 275);
-  --fg-muted: oklch(0.72 0.014 275);
-  --fg-subtle: oklch(0.54 0.016 275);
+  /* type */
+  --fg: oklch(0.2 0.02 275);
+  --fg-muted: oklch(0.38 0.02 275);
+  --fg-subtle: oklch(0.5 0.02 275);
 
   /* the AI's color — electric cyan */
-  --accent: oklch(0.85 0.138 195);
-  --accent-strong: oklch(0.92 0.115 195);
-  --accent-dim: oklch(0.85 0.138 195 / 0.14);
-  --glow: oklch(0.85 0.138 195 / 0.45);
+  --accent: oklch(0.48 0.11 215); /* readable accent for text/strokes */
+  --accent-fill: oklch(0.85 0.145 195); /* loud fill for chips, buttons, stamps */
+  --accent-strong: oklch(0.42 0.12 220);
+  --accent-dim: oklch(0.85 0.145 195 / 0.35);
+  --glow: var(--accent-fill); /* legacy alias — hard, not soft */
 
   /* status */
+  --success: oklch(0.62 0.17 150);
+  --warning: oklch(0.72 0.15 80);
+  --danger: oklch(0.58 0.21 25);
+}
+
+[data-theme="dark"] {
+  --bg: oklch(0.17 0.015 275);
+  --surface: oklch(0.23 0.018 275);
+  --surface-raised: oklch(0.29 0.02 275);
+  --overlay: oklch(0.17 0.015 275 / 0.85);
+
+  /* pale ink on dark; hard shadows go cyan — the AI props the page up */
+  --ink: oklch(0.93 0.01 90);
+  --border-subtle: var(--ink);
+  --border-strong: var(--ink);
+  --shadow-hard: oklch(0.78 0.14 195);
+
+  --fg: oklch(0.95 0.008 90);
+  --fg-muted: oklch(0.75 0.014 275);
+  --fg-subtle: oklch(0.58 0.016 275);
+
+  --accent: oklch(0.85 0.138 195);
+  --accent-fill: oklch(0.78 0.14 195);
+  --accent-strong: oklch(0.92 0.115 195);
+  --accent-dim: oklch(0.78 0.14 195 / 0.22);
+  --glow: var(--accent-fill);
+
   --success: oklch(0.8 0.16 155);
   --warning: oklch(0.83 0.14 85);
   --danger: oklch(0.7 0.18 25);
-}
-
-[data-theme="light"] {
-  --bg: oklch(0.975 0.004 95);
-  --surface: oklch(1 0 0);
-  --surface-raised: oklch(1 0 0);
-  --overlay: oklch(0.975 0.004 95 / 0.72);
-
-  --border-subtle: oklch(0 0 0 / 0.08);
-  --border-strong: oklch(0 0 0 / 0.16);
-
-  --fg: oklch(0.21 0.014 275);
-  --fg-muted: oklch(0.45 0.016 275);
-  --fg-subtle: oklch(0.6 0.014 275);
-
-  --accent: oklch(0.56 0.118 220);
-  --accent-strong: oklch(0.48 0.13 220);
-  --accent-dim: oklch(0.56 0.118 220 / 0.1);
-  --glow: oklch(0.56 0.118 220 / 0.3);
-
-  --success: oklch(0.55 0.15 155);
-  --warning: oklch(0.6 0.13 85);
-  --danger: oklch(0.55 0.2 25);
 }
 
 /* Map tokens into Tailwind v4 utilities (bg-background, text-accent, …). */
@@ -69,18 +79,26 @@
   --color-surface: var(--surface);
   --color-surface-raised: var(--surface-raised);
   --color-overlay: var(--overlay);
+  --color-ink: var(--ink);
   --color-border-subtle: var(--border-subtle);
   --color-border-strong: var(--border-strong);
   --color-foreground: var(--fg);
   --color-muted: var(--fg-muted);
   --color-subtle: var(--fg-subtle);
   --color-accent: var(--accent);
+  --color-accent-fill: var(--accent-fill);
   --color-accent-strong: var(--accent-strong);
   --color-accent-dim: var(--accent-dim);
   --color-glow: var(--glow);
   --color-success: var(--success);
   --color-warning: var(--warning);
   --color-danger: var(--danger);
+
+  /* hard offset shadows — the neubrutalist signature */
+  --shadow-brutal-sm: 3px 3px 0 0 var(--shadow-hard);
+  --shadow-brutal: 5px 5px 0 0 var(--shadow-hard);
+  --shadow-brutal-lg: 9px 9px 0 0 var(--shadow-hard);
+  --shadow-brutal-accent: 5px 5px 0 0 var(--accent-fill);
 
   /* typography */
   --font-display: var(--font-clash), var(--font-inter), system-ui, sans-serif;
@@ -91,21 +109,28 @@
   --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
   --ease-in-out-quart: cubic-bezier(0.76, 0, 0.24, 1);
 
-  /* the citation illumination pulse (used from Phase 3 onward) */
-  --animate-cite-pulse: cite-pulse 2s var(--ease-out-expo) 1;
+  /* the citation illumination stamp (Phase 3+) — hard flash, no blur */
+  --animate-cite-pulse: cite-pulse 1.6s var(--ease-out-expo) 1;
   --animate-fade-up: fade-up 0.5s var(--ease-out-expo) both;
 
   @keyframes cite-pulse {
     0% {
-      box-shadow: 0 0 0 0 var(--glow);
       background-color: var(--accent-dim);
+      box-shadow:
+        0 0 0 3px var(--ink),
+        9px 9px 0 3px var(--accent-fill);
     }
-    70% {
-      box-shadow: 0 0 32px 4px var(--glow);
+    65% {
+      background-color: var(--accent-dim);
+      box-shadow:
+        0 0 0 3px var(--ink),
+        9px 9px 0 3px var(--accent-fill);
     }
     100% {
-      box-shadow: 0 0 0 0 transparent;
       background-color: transparent;
+      box-shadow:
+        0 0 0 0 transparent,
+        0 0 0 0 transparent;
     }
   }
 
@@ -130,11 +155,11 @@
 
 html {
   scroll-behavior: smooth;
-  color-scheme: dark;
+  color-scheme: light;
 }
 
-[data-theme="light"] {
-  color-scheme: light;
+[data-theme="dark"] {
+  color-scheme: dark;
 }
 
 body {
@@ -147,26 +172,26 @@ body {
 
 /* The AI's touch, even in mundane places */
 ::selection {
-  background: var(--accent);
-  color: var(--bg);
+  background: var(--accent-fill);
+  color: var(--ink);
 }
 
 :focus-visible {
-  outline: 2px solid var(--accent);
+  outline: 3px solid var(--ink);
   outline-offset: 2px;
   border-radius: 2px;
 }
 
-/* Quiet, theme-aware scrollbars */
+/* Flat, honest scrollbars */
 * {
   scrollbar-width: thin;
-  scrollbar-color: var(--border-strong) transparent;
+  scrollbar-color: var(--ink) transparent;
 }
 
 /* Citation target illumination — applied by the citation engine (Phase 3) */
 [data-cite-id].cite-highlight {
   animation: var(--animate-cite-pulse);
-  border-radius: 12px;
+  border-radius: 6px;
 }
 
 @media (prefers-reduced-motion: reduce) {

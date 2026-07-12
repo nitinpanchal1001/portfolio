@@ -20,14 +20,14 @@ function PipelineStrip({ stages }: { stages: string[] }) {
         <span key={stage} className="flex items-center">
           <span
             style={{ transitionDelay: `${i * 70}ms` }}
-            className="rounded-md border border-border-subtle bg-surface-raised px-2.5 py-1 font-mono text-[11px] whitespace-nowrap text-muted transition-colors duration-300 group-hover:border-accent/50 group-hover:text-accent"
+            className="rounded-md border-2 border-ink bg-surface-raised px-2.5 py-1 font-mono text-[11px] whitespace-nowrap text-foreground transition-colors duration-300 group-hover:bg-accent-fill group-hover:text-ink"
           >
             {stage}
           </span>
           {i < stages.length - 1 && (
             <span
               style={{ transitionDelay: `${i * 70 + 35}ms` }}
-              className="px-1.5 font-mono text-[11px] text-subtle transition-colors duration-300 group-hover:text-accent/60"
+              className="px-1.5 font-mono text-[11px] text-subtle transition-colors duration-300 group-hover:text-accent"
             >
               →
             </span>
@@ -43,7 +43,7 @@ function ProjectCard({ project }: { project: Project }) {
 
   return (
     <Reveal>
-      <article className="group rounded-2xl border border-border-subtle bg-surface p-6 transition-colors hover:border-border-strong sm:p-8">
+      <article className="group rounded-lg border-2 border-ink bg-surface p-6 shadow-brutal transition-all hover:-translate-x-0.5 hover:-translate-y-0.5 hover:shadow-brutal-lg sm:p-8">
         <header className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-2">
           <h3 className="font-display text-2xl font-semibold tracking-tight sm:text-3xl">
             {project.name}
@@ -76,7 +76,7 @@ function ProjectCard({ project }: { project: Project }) {
                 {overview.metrics.map((m) => (
                   <div
                     key={m.label}
-                    className="rounded-lg border border-border-subtle bg-surface-raised px-3 py-2"
+                    className="rounded-md border-2 border-ink bg-surface-raised px-3 py-2 shadow-brutal-sm"
                   >
                     <MetricCounter
                       value={m.value}
@@ -91,7 +91,7 @@ function ProjectCard({ project }: { project: Project }) {
         )}
 
         {details.length > 0 && (
-          <div className="mt-6 grid gap-4 border-t border-border-subtle pt-6 sm:grid-cols-3">
+          <div className="mt-6 grid gap-4 border-t-2 border-ink pt-6 sm:grid-cols-3">
             {details.map((block) => (
               <div key={block.id} data-cite-id={block.id} className="rounded-xl p-1">
                 <h4 className="text-sm font-medium">
@@ -112,7 +112,7 @@ function ProjectCard({ project }: { project: Project }) {
           {project.stack.map((tech) => (
             <span
               key={tech}
-              className="rounded-full border border-border-subtle px-2.5 py-0.5 font-mono text-[10px] text-subtle"
+              className="rounded-full border-2 border-ink bg-surface-raised px-2.5 py-0.5 font-mono text-[10px] text-foreground"
             >
               {tech}
             </span>

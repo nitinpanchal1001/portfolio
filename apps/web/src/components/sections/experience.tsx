@@ -33,17 +33,17 @@ export function Experience() {
                 </p>
                 <p className="font-mono text-xs text-subtle">{job.location}</p>
                 {job.end === null && (
-                  <span className="mt-3 inline-flex items-center gap-1.5 rounded-full border border-success/40 px-2.5 py-0.5 font-mono text-[10px] text-success">
-                    <span className="size-1.5 rounded-full bg-success" /> current
+                  <span className="mt-3 inline-flex items-center gap-1.5 rounded-full border-2 border-ink bg-success px-2.5 py-0.5 font-mono text-[10px] font-semibold text-ink shadow-brutal-sm">
+                    <span className="size-1.5 rounded-full bg-ink" /> current
                   </span>
                 )}
               </div>
 
               {/* contribution log */}
-              <div className="space-y-6 border-l border-border-subtle pl-6 sm:pl-8">
+              <div className="space-y-6 border-l-2 border-ink pl-6 sm:pl-8">
                 {job.blocks.map((block) => (
                   <div key={block.id} data-cite-id={block.id} className="relative rounded-xl p-1">
-                    <span className="absolute top-2.5 -left-[29px] size-[7px] rounded-full border border-border-strong bg-surface sm:-left-[37px]" />
+                    <span className="absolute top-2.5 -left-[30px] size-[9px] rounded-full border-2 border-ink bg-accent-fill sm:-left-[38px]" />
                     <h4 className="text-sm font-medium">{block.title}</h4>
                     <p className="mt-1.5 max-w-2xl text-sm leading-relaxed text-subtle">
                       {block.body}
@@ -53,7 +53,7 @@ export function Experience() {
                         {block.metrics.map((m) => (
                           <span
                             key={m.label}
-                            className="rounded-md border border-border-subtle bg-surface px-2.5 py-1 font-mono text-[11px] text-muted"
+                            className="rounded-md border-2 border-ink bg-surface px-2.5 py-1 font-mono text-[11px] text-muted shadow-brutal-sm"
                           >
                             <MetricCounter value={m.value} className="font-semibold text-accent" />{" "}
                             {m.label}
@@ -77,7 +77,7 @@ export function Experience() {
               <div>
                 <h3 className="font-display text-xl font-semibold tracking-tight">Education</h3>
               </div>
-              <div className="border-l border-border-subtle pl-6 sm:pl-8">
+              <div className="border-l-2 border-ink pl-6 sm:pl-8">
                 <p className="max-w-2xl text-sm leading-relaxed text-subtle">{education.body}</p>
               </div>
             </div>

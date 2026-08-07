@@ -39,7 +39,7 @@ export function PromptTeaser() {
         onClick={openChat}
         aria-haspopup="dialog"
         aria-label="Open the portfolio chat"
-        className="group flex w-full items-center gap-3 rounded-2xl border border-border-subtle bg-surface/70 px-5 py-4 text-left backdrop-blur transition-all hover:border-accent/40 hover:shadow-[0_0_32px_-12px_var(--glow)]"
+        className="group flex w-full items-center gap-3 rounded-lg border-2 border-ink bg-surface px-5 py-4 text-left shadow-brutal transition-all hover:-translate-x-0.5 hover:-translate-y-0.5 hover:shadow-brutal-lg active:translate-x-0.5 active:translate-y-0.5 active:shadow-brutal-sm"
       >
         {/* status dot */}
         <span className="relative flex size-2 shrink-0">
@@ -63,7 +63,7 @@ export function PromptTeaser() {
           </AnimatePresence>
         </span>
 
-        <kbd className="hidden shrink-0 rounded-md border border-border-subtle px-1.5 py-0.5 font-mono text-[10px] text-subtle sm:block">
+        <kbd className="hidden shrink-0 rounded-md border-2 border-ink bg-surface-raised px-1.5 py-0.5 font-mono text-[10px] text-foreground sm:block">
           ⌘K
         </kbd>
       </button>

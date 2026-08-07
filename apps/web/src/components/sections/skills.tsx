@@ -19,15 +19,15 @@ export function Skills() {
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
         {skills.map((group, i) => (
           <Reveal key={group.id} delay={i * 0.04}>
-            <div className="h-full rounded-xl border border-border-subtle bg-surface p-5">
-              <h3 className="font-mono text-xs tracking-[0.2em] text-accent uppercase">
+            <div className="h-full rounded-lg border-2 border-ink bg-surface p-5 shadow-brutal transition-all hover:-translate-y-0.5 hover:shadow-brutal-lg">
+              <h3 className="inline-block rounded border-2 border-ink bg-accent-fill px-1.5 py-0.5 font-mono text-xs tracking-[0.2em] text-ink uppercase">
                 {group.category}
               </h3>
               <div className="mt-3 flex flex-wrap gap-1.5">
                 {group.items.map((item) => (
                   <span
                     key={item}
-                    className="rounded-md border border-border-subtle bg-surface-raised px-2 py-0.5 font-mono text-[11px] text-muted"
+                    className="rounded-md border-2 border-ink bg-surface-raised px-2 py-0.5 font-mono text-[11px] text-foreground"
                   >
                     {item}
                   </span>
